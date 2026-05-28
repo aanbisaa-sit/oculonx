@@ -1,0 +1,60 @@
+# OculonX Default Configuration
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  debug: false
+  secret_key: change-me-in-production
+
+hardware:
+  device: rocm
+  gpu_id: 0
+  precision: fp16
+  num_workers: 4
+
+cameras:
+  - id: cam_01
+    name: Front Entrance
+    url: rtsp://192.168.1.100:554/stream1
+    resolution: [1920, 1080]
+    fps: 15
+    zones:
+      - name: entry_zone
+        type: polygon
+        points: [[100, 100], [500, 100], [500, 400], [100, 400]]
+        alert_on: [person, vehicle]
+
+  - id: cam_02
+    name: Parking Lot
+    url: rtsp://192.168.1.101:554/stream1
+    resolution: [1920, 1080]
+    fps: 10
+
+detection:
+  model: yolov8n
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+  classes: [person, car, truck, bicycle, motorcycle]
+
+recording:
+  enabled: true
+  format: mp4
+  codec: h264
+  pre_event_seconds: 5
+  post_event_seconds: 10
+  storage_path: ./recordings
+
+alerts:
+  enabled: true
+  cooldown_seconds: 30
+  channels:
+    - type: email
+      smtp_host: smtp.gmail.com
+      smtp_port: 587
+    - type: telegram
+    - type: webhook
+
+analytics:
+  enabled: true
+  retention_days: 30
+  heatmap_resolution: [100, 100]

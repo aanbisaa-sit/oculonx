@@ -1,0 +1,54 @@
+# Multi-Camera Configuration for large deployments
+
+server:
+  host: 0.0.0.0
+  port: 8080
+
+hardware:
+  device: rocm
+  gpu_id: 0
+  precision: fp16
+  num_workers: 8
+  batch_inference: true
+  batch_size: 4
+
+cameras:
+  - id: entrance_north
+    name: North Entrance
+    url: rtsp://192.168.1.10:554/stream1
+    resolution: [1920, 1080]
+    fps: 15
+
+  - id: entrance_south
+    name: South Entrance
+    url: rtsp://192.168.1.11:554/stream1
+    resolution: [1920, 1080]
+    fps: 15
+
+  - id: parking_a
+    name: Parking Zone A
+    url: rtsp://192.168.1.20:554/stream1
+    resolution: [2560, 1440]
+    fps: 10
+
+  - id: parking_b
+    name: Parking Zone B
+    url: rtsp://192.168.1.21:554/stream1
+    resolution: [2560, 1440]
+    fps: 10
+
+  - id: lobby
+    name: Main Lobby
+    url: rtsp://192.168.1.30:554/stream1
+    resolution: [1920, 1080]
+    fps: 15
+
+detection:
+  model: yolov8s
+  confidence_threshold: 0.45
+  batch_inference: true
+
+recording:
+  enabled: true
+  storage_path: ./recordings
+  retention_days: 14
