@@ -1,0 +1,61 @@
+# OculonX Multi-Camera Deployment
+# docker compose -f docker/docker-compose.yaml up
+
+services:
+  oculonx:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: oculonx-main
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../config:/app/config
+      - ../recordings:/app/recordings
+      - ../snapshots:/app/snapshots
+      - ../models:/app/models
+    environment:
+      - ROCM_TARGET_GPU=gfx942
+      - HIP_VISIBLE_DEVICES=0
+    restart: unless-stopped
+    command: ["--config", "config/default.yaml"]
+    
+  oculonx-analytics:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: oculonx-analytics
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    volumes:
+      - ../config:/app/config
+      - ../recordings:/app/recordings
+    environment:
+      - HIP_VISIBLE_DEVICES=1
+    restart: unless-stopped
+    command: ["python", "analytics/heatmap.py"]
+    
+  postgres:
+    image: postgres:16-alpine
+    container_name: oculonx-db
+    environment:
+      POSTGRES_DB: oculonx
+      POSTGRES_USER: oculonx
+      POSTGRES_PASSWORD: oculonx_secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
