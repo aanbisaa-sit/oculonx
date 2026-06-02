@@ -1,0 +1,54 @@
+# Parking Lot Monitoring Configuration
+
+server:
+  host: 0.0.0.0
+  port: 8080
+
+hardware:
+  device: rocm
+  gpu_id: 0
+  precision: fp16
+
+cameras:
+  - id: parking_entrance
+    name: Parking Entrance
+    url: rtsp://192.168.1.50:554/stream1
+    resolution: [1920, 1080]
+    fps: 10
+    zones:
+      - name: entry_gate
+        type: polygon
+        points: [[100, 300], [400, 300], [400, 600], [100, 600]]
+        alert_on: [person, car]
+      - name: exit_gate
+        type: polygon
+        points: [[500, 300], [800, 300], [800, 600], [500, 600]]
+        alert_on: [car]
+
+  - id: parking_area
+    name: Parking Area
+    url: rtsp://192.168.1.51:554/stream1
+    resolution: [2560, 1440]
+    fps: 5
+    zones:
+      - name: restricted_zone
+        type: polygon
+        points: [[200, 200], [800, 200], [800, 800], [200, 800]]
+        alert_on: [person]
+
+detection:
+  model: yolov8s
+  confidence_threshold: 0.4
+  classes: [person, car, truck, motorcycle]
+
+recording:
+  enabled: true
+  pre_event_seconds: 10
+  post_event_seconds: 15
+  storage_path: ./recordings/parking
+
+alerts:
+  cooldown_seconds: 60
+  channels:
+    - type: telegram
+    - type: email
