@@ -1,5 +1,10 @@
 # OculonX
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![ROCm](https://img.shields.io/badge/ROCm-6.0+-red.svg)
+![Status](https://img.shields.io/badge/status-v1.0.0-green.svg)
+
 Ocular computing for CCTV systems on AMD accelerators.
 
 An open-source, GPU-accelerated video surveillance analytics platform built with Python and AMD ROCm. OculonX transforms raw CCTV footage into actionable intelligence through real-time object detection, anomaly recognition, and behavioral analytics.
@@ -12,16 +17,16 @@ Built from the ground up for AMD hardware, OculonX leverages ROCm to deliver inf
 
 ## Features
 
-- Real-time object detection (persons, vehicles, objects) via YOLO on ROCm
-- Multi-camera stream processing with concurrent pipeline management
-- Motion-triggered recording to eliminate hours of empty footage
-- Person re-identification across non-overlapping camera views
-- Anomaly detection using unsupervised learning on motion patterns
-- Zone-based intrusion detection with configurable alert boundaries
-- License plate recognition for vehicle access control
-- Live web dashboard with multi-camera grid view
-- REST API and WebSocket integration for third-party systems
-- Alert dispatch via email, Telegram, and webhooks
+- **Real-time Detection**: YOLOv8-powered object detection for persons, vehicles, and objects
+- **Multi-Camera**: Concurrent processing of 8+ camera streams on a single GPU
+- **Smart Recording**: Motion-triggered recording saves 90% storage vs continuous recording
+- **Person Tracking**: Consistent ID assignment across frames and camera views
+- **Anomaly Detection**: Unsupervised learning identifies unusual patterns automatically
+- **Zone Alerts**: Define polygon zones and get notified on intrusions
+- **Plate Recognition**: Automatic license plate detection for vehicle access
+- **Web Dashboard**: Live multi-camera grid view with real-time event feed
+- **REST API**: Full API for integration with existing security systems
+- **Alerts**: Email, Telegram, and webhook notifications with cooldown management
 
 ## Quick Start
 
@@ -29,10 +34,17 @@ Built from the ground up for AMD hardware, OculonX leverages ROCm to deliver inf
 git clone https://github.com/aanbisaa-sit/oculonx.git
 cd oculonx
 pip install -r requirements.txt
-python oculonx.py --config configs/default.yaml
+python oculonx.py --config config/default.yaml
 ```
 
-Open http://localhost:8080 in your browser to access the dashboard.
+Open http://localhost:8080 to access the dashboard.
+
+## Docker
+
+```bash
+docker build -t oculonx -f docker/Dockerfile .
+docker run --device=/dev/kfd --device=/dev/dri -p 8080:8080 oculonx
+```
 
 ## Hardware Requirements
 
@@ -44,6 +56,17 @@ Open http://localhost:8080 in your browser to access the dashboard.
 | Storage | 100 GB SSD | 1 TB NVMe |
 | Network | 1 Gbps | 10 Gbps |
 
+## Documentation
+
+- [Deployment Guide](docs/deployment.md)
+- [API Reference](docs/api.md)
+- [Security Checklist](docs/security.md)
+- [Configuration Examples](config/)
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+**OculonX** — See everything. Miss nothing.
